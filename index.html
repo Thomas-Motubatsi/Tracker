@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Health & Habit Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header__text">
+        <h1>Health & Habit Tracker</h1>
+        <p class="header__sub">Tap once to log — everything saves on this device.</p>
+      </div>
+      <div class="header__date">
+        <label class="sr-only" for="date-picker">Date</label>
+        <input type="date" id="date-picker" />
+      </div>
+    </header>
+
+    <main class="grid">
+      <section class="card" data-section="physical">
+        <div class="card__head">
+          <span class="card__icon" aria-hidden="true">◆</span>
+          <h2>Physical health</h2>
+        </div>
+        <p class="card__hint">How did your body feel today?</p>
+        <div class="row-label">Energy</div>
+        <div class="pills" data-field="physical.energy" role="group" aria-label="Energy level"></div>
+        <div class="row-label">Movement</div>
+        <button type="button" class="toggle" data-field="physical.moved" data-bool>Did meaningful movement</button>
+      </section>
+
+      <section class="card" data-section="mental">
+        <div class="card__head">
+          <span class="card__icon" aria-hidden="true">◇</span>
+          <h2>Mental health</h2>
+        </div>
+        <p class="card__hint">Mind clarity and calm.</p>
+        <div class="row-label">Focus / clarity</div>
+        <div class="pills" data-field="mental.focus" role="group" aria-label="Focus"></div>
+        <div class="row-label">Calm (low stress)</div>
+        <div class="pills" data-field="mental.calm" role="group" aria-label="Calm"></div>
+      </section>
+
+      <section class="card" data-section="sleep">
+        <div class="card__head">
+          <span class="card__icon" aria-hidden="true">☾</span>
+          <h2>Sleep</h2>
+        </div>
+        <p class="card__hint">Last night in one tap each.</p>
+        <div class="row-label">Hours (approx.)</div>
+        <div class="chips" data-field="sleep.hours" role="group" aria-label="Sleep hours"></div>
+        <div class="row-label">Quality</div>
+        <div class="pills" data-field="sleep.quality" role="group" aria-label="Sleep quality"></div>
+      </section>
+
+      <section class="card" data-section="emotion">
+        <div class="card__head">
+          <span class="card__icon" aria-hidden="true">◎</span>
+          <h2>Emotions</h2>
+        </div>
+        <p class="card__hint">Overall emotional tone.</p>
+        <div class="moods" data-field="emotion.mood" role="group" aria-label="Mood"></div>
+      </section>
+
+      <section class="card card--wide" data-section="activities">
+        <div class="card__head">
+          <span class="card__icon" aria-hidden="true">▣</span>
+          <h2>Daily activities</h2>
+        </div>
+        <p class="card__hint">Select everything that happened (multi-select).</p>
+        <div class="chips chips--wrap" data-field="activities.tags" data-multi role="group" aria-label="Activities"></div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span id="save-status" class="save-status" role="status"></span>
+      <button type="button" class="btn-ghost" id="export-btn">Export JSON</button>
+      <label class="btn-ghost btn-file">
+        Import JSON
+        <input type="file" id="import-input" accept="application/json" hidden />
+      </label>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
